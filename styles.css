@@ -1,0 +1,699 @@
+@font-face { font-family: Cormorant; src: url("assets/cormorant.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Manrope; src: url("assets/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+/* ==========================================================================
+   SCULPTURAL ARCH & ORGANIC CANVAS WEDDING INVITATION
+   Bebas kotak kaku: Lengkung kubah Venesia, medali oval, tombol pill,
+   Hero terbuka langsung di atas lukisan impasto & tekstur tenun kanvas.
+   ========================================================================== */
+:root {
+  --ink: #2a261f;
+  --muted: #675e50;
+  --linen: rgba(250, 246, 238, .92);
+  --linen-solid: #faf6ee;
+  --cream: #faf6ee;
+  --cream-soft: rgba(250, 246, 238, .86);
+  --gold: #a2895b;
+  --gold-light: #ebddb8;
+  --line: rgba(42, 38, 31, .14);
+  --line-strong: rgba(42, 38, 31, .32);
+  --ease: cubic-bezier(.22, .72, .2, 1);
+  --serif: Cormorant, Georgia, serif;
+  --sans: Manrope, system-ui, sans-serif;
+
+  /* Tekstur tenun kanvas + serat kertas watercolor */
+  --canvas-weave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12'><path d='M0 6h12M6 0v12' stroke='%23ffffff' stroke-opacity='.09' stroke-width='.6'/><path d='M0 0h12M0 0v12' stroke='%231e1912' stroke-opacity='.055' stroke-width='.5'/></svg>");
+  --paper-tooth: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .38 0 0 0 0 .33 0 0 0 0 .25 0 0 0 .42 0'/></filter><rect width='100%' height='100%' filter='url(%23t)' opacity='.085'/></svg>");
+  color: var(--ink);
+  background: #2e2c22;
+  font: 400 1rem/1.72 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body, h1, h2, h3, p, figure, blockquote, ul { margin: 0; }
+body { background: #2e2c22; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+main:focus { outline: none; }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.kicker {
+  display: inline-block;
+  font: 600 .63rem/1.6 var(--sans);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   LATAR LUKISAN IMPASTO + TEKSTUR KANVAS PENUH LAYAR
+   ========================================================================== */
+.painting-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.painting-image {
+  position: absolute;
+  inset: -3%;
+  background: #3d3b2e url("assets/lukisan-kanvas.webp") center 46% / cover no-repeat;
+  transform: scale(1.06);
+  transition: transform 1.6s var(--ease);
+  will-change: transform;
+}
+body:not(.cover-active) .painting-image { transform: scale(1); }
+.painting-texture {
+  position: absolute;
+  inset: 0;
+  background-image: var(--canvas-weave), var(--paper-tooth);
+  mix-blend-mode: overlay;
+  opacity: .9;
+}
+.painting-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(28, 25, 18, .22) 0%, rgba(22, 19, 14, .48) 100%),
+    linear-gradient(180deg, rgba(24, 21, 15, .36) 0%, rgba(24, 21, 15, .18) 46%, rgba(24, 21, 15, .48) 100%);
+}
+
+/* ---------- Tombol Pill Lembut (Tanpa Sudut Kotak Kaku) ---------- */
+.btn-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: 600 .64rem/1 var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .25s var(--ease), background-color .3s var(--ease), color .3s var(--ease), border-color .3s;
+}
+.btn-pill:active { transform: translateY(1px); }
+
+.btn-pill-glass {
+  border-color: rgba(250, 246, 238, .75);
+  background: rgba(250, 246, 238, .16);
+  backdrop-filter: blur(8px);
+  color: #fffdf8;
+  box-shadow: inset 0 0 0 3px rgba(250, 246, 238, .12), 0 12px 28px -12px rgba(14, 12, 8, .55);
+}
+.btn-pill-glass:hover { background: var(--linen-solid); color: var(--ink); }
+
+.btn-pill-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--linen-solid);
+}
+.btn-pill-dark:hover { background: transparent; color: var(--ink); }
+
+.btn-pill-outline {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn-pill-outline:hover { background: var(--ink); border-color: var(--ink); color: var(--linen-solid); }
+
+/* ==========================================================================
+   SAMPUL — BINGKAI LENGKUNG KUBAH VENESIA DI ATAS LUKISAN
+   ========================================================================== */
+.cover-active { overflow: hidden; }
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: clamp(16px, 3.5vw, 32px);
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  transition: opacity 1s var(--ease), transform 1.05s var(--ease);
+}
+.cover.is-leaving {
+  opacity: 0;
+  transform: translateY(-24px);
+  pointer-events: none;
+}
+
+/* Lengkung Kubah Venesia (Pengganti Kotak Sampul) */
+.cover-arch {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 490px);
+  height: 100%;
+  max-height: 750px;
+  padding: clamp(46px, 8svh, 74px) clamp(24px, 6vw, 48px) clamp(32px, 5.5svh, 48px);
+  border-radius: 999px 999px 36px 36px;
+  border: 1px solid rgba(250, 246, 238, .45);
+  box-shadow:
+    inset 0 0 0 8px rgba(250, 246, 238, .06),
+    0 24px 60px -24px rgba(14, 12, 8, .55);
+  background:
+    var(--paper-tooth),
+    radial-gradient(ellipse at 50% 48%, rgba(28, 25, 18, .44) 0%, rgba(24, 21, 15, .14) 76%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(14, 12, 8, .64);
+}
+.cover-arch .kicker { color: var(--gold-light); }
+
+.arch-branch {
+  position: absolute;
+  bottom: -14px;
+  width: clamp(82px, 18vw, 118px);
+  color: var(--gold-light);
+  opacity: .34;
+  pointer-events: none;
+}
+.arch-branch-l { left: -8px; }
+.arch-branch-r { right: -8px; transform: scaleX(-1); }
+
+.cover-top { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cover-crown { width: 148px; height: 30px; color: var(--gold-light); }
+
+.cover-center { display: flex; flex-direction: column; align-items: center; }
+
+/* Medali Oval Monogram */
+.monogram-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 68px;
+  height: 82px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 246, 238, .48);
+  box-shadow: inset 0 0 0 4px rgba(250, 246, 238, .12);
+  background: rgba(24, 21, 15, .24);
+  font: 300 1.45rem/1 var(--serif);
+  color: #fffdf8;
+}
+.monogram-crest em { font-style: italic; font-size: .78em; color: var(--gold-light); }
+
+.cover-names {
+  margin-top: 20px;
+  font: 300 clamp(2.9rem, 10.5vw, 4.5rem)/.96 var(--serif);
+  letter-spacing: -.015em;
+  color: #fffdf8;
+}
+.cover-names em { font-style: italic; font-weight: 300; color: var(--gold-light); margin-inline: 8px; }
+.cover-date {
+  margin-top: 10px;
+  font: 500 .66rem/1.6 var(--sans);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+
+.cover-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.cover-guest strong {
+  display: block;
+  margin-top: 4px;
+  font: 400 clamp(1.22rem, 4.4vw, 1.48rem)/1.25 var(--serif);
+  color: #fffdf8;
+}
+
+/* ==========================================================================
+   FOLIO UNDANGAN — BEBAS KOTAK, MENGALIR ORGANIK DI ATAS LUKISAN
+   ========================================================================== */
+.folio {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 28px, 620px);
+  margin-inline: auto;
+  padding-bottom: clamp(56px, 9vw, 96px);
+}
+body.cover-active .folio { opacity: 0; pointer-events: none; }
+body:not(.cover-active) .folio { opacity: 1; transition: opacity .95s var(--ease) .18s; }
+
+.js [data-reveal] { opacity: 0; translate: 0 18px; transition: opacity .8s var(--ease), translate .8s var(--ease); }
+.js [data-reveal].reveal-in-view { opacity: 1; translate: 0 0; }
+
+/* ---------- 1. Hero Terbuka Langsung di Atas Lukisan (ZERO BOX!) ---------- */
+.hero-open {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(48px, 10svh, 92px);
+  text-align: center;
+  color: var(--cream);
+}
+.hero-content {
+  width: 100%;
+  padding: 28px 14px;
+  /* Hanya kabut radial super lembut di balik teks agar terbaca tajam tanpa garis kotak apapun */
+  background: radial-gradient(ellipse at 50% 48%, rgba(24, 21, 15, .44) 0%, rgba(24, 21, 15, .14) 58%, transparent 80%);
+  text-shadow: 0 3px 20px rgba(14, 12, 8, .72);
+}
+.orn-crown-light { display: block; width: 164px; height: 34px; margin: 0 auto 14px; color: var(--gold-light); }
+.hero-content .kicker { color: var(--gold-light); }
+.hero-names {
+  margin-top: 10px;
+  font: 300 clamp(3.4rem, 12vw, 5.4rem)/.94 var(--serif);
+  letter-spacing: -.018em;
+  color: #fffdf8;
+}
+.hero-names em { font-style: italic; font-weight: 300; color: var(--gold-light); margin-inline: 10px; }
+.hero-date {
+  margin-top: 14px;
+  font: 500 .7rem/1.6 var(--sans);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.hero-verse { margin: 28px auto 0; max-width: 34ch; }
+.hero-verse p { font: italic 300 clamp(1.25rem, 3.8vw, 1.52rem)/1.55 var(--serif); color: #fffdf8; }
+.hero-verse footer {
+  margin-top: 8px;
+  font: 600 .6rem/1.4 var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.countdown {
+  margin: 34px auto 0;
+  max-width: 420px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(250, 246, 238, .26);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-variant-numeric: lining-nums;
+}
+.countdown div { border-left: 1px solid rgba(250, 246, 238, .18); }
+.countdown div:first-child { border-left: 0; }
+.countdown strong { display: block; font: 300 clamp(1.9rem, 5.8vw, 2.7rem)/1 var(--serif); color: #fffdf8; }
+.countdown span {
+  display: block;
+  margin-top: 6px;
+  font: 600 .55rem/1.2 var(--sans);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.countdown-done { margin-top: 18px; font: italic 400 1.2rem/1.4 var(--serif); color: var(--gold-light); }
+
+.scroll-whisper {
+  margin-top: 38px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gold-light);
+  font: 600 .56rem/1 var(--sans);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  opacity: .86;
+}
+.scroll-whisper i {
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--gold-light), transparent);
+  animation: scroll-breathe 2.2s ease-in-out infinite;
+}
+@keyframes scroll-breathe { 50% { transform: translateY(6px); opacity: .45; } }
+
+/* ---------- 2. Lembaran Lengkung Kubah Linen (Mempelai + Acara + Galeri) ---------- */
+.arch-folio {
+  padding: 12px;
+  border-radius: clamp(190px, 48vw, 320px) clamp(190px, 48vw, 320px) 32px 32px;
+  background: var(--paper-tooth), var(--canvas-weave), var(--linen);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 28px 64px -26px rgba(14, 12, 8, .58);
+}
+.arch-folio-inner {
+  padding: clamp(68px, 14vw, 112px) clamp(24px, 6vw, 52px) clamp(44px, 8vw, 68px);
+  border-radius: clamp(180px, 46vw, 308px) clamp(180px, 46vw, 308px) 22px 22px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.folio-part { padding-block: 4px; }
+.orn-crown { display: block; width: 168px; height: 34px; margin: 0 auto 14px; color: var(--gold); }
+.part-sep { display: block; width: 170px; height: 22px; margin: clamp(36px, 7vw, 54px) auto; color: var(--gold); }
+
+.part-title {
+  margin-top: 8px;
+  font: 300 clamp(2.1rem, 6.2vw, 2.95rem)/1.06 var(--serif);
+  color: var(--ink);
+}
+.part-lead {
+  margin: 14px auto 0;
+  max-width: 42ch;
+  font-size: .92rem;
+  color: var(--muted);
+  line-height: 1.78;
+}
+
+/* Mempelai dengan Medali Oval */
+.couple-pair {
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.person-oval {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 64px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(162, 137, 91, .45);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .65);
+  background: rgba(162, 137, 91, .07);
+  font: 300 1.65rem/1 var(--serif);
+  color: var(--gold);
+}
+.person h3 { font: 400 clamp(1.8rem, 5.2vw, 2.35rem)/1.12 var(--serif); color: var(--ink); }
+.person p { margin-top: 6px; font-size: .88rem; color: var(--muted); line-height: 1.6; }
+.person strong { color: var(--ink); font-weight: 600; }
+.pair-amp { font: italic 300 2.2rem/1 var(--serif); color: var(--gold); }
+
+/* Waktu & Tempat */
+.schedule-row {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--line);
+}
+.sched { padding: 24px 16px; }
+.sched:first-child { border-right: 1px solid var(--line); }
+.sched-time { margin-top: 8px; font: 500 1.24rem/1.3 var(--serif); color: var(--ink); font-variant-numeric: lining-nums; }
+.sched-note { margin-top: 4px; font-size: .82rem; color: var(--muted); }
+
+.venue-block { margin-top: 28px; }
+.venue-block h3 { margin-top: 6px; font: 400 1.72rem/1.15 var(--serif); color: var(--ink); }
+.venue-block p:not(.kicker) { margin-top: 4px; font-size: .9rem; color: var(--muted); }
+.action-row { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.dress-line {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+}
+.dots { list-style: none; padding: 0; display: flex; gap: 8px; }
+.dots li { width: 18px; height: 18px; border-radius: 50%; background: var(--c); border: 1px solid rgba(42, 38, 31, .26); }
+
+/* Galeri 3 Lengkungan (Bukan Persegi!) */
+.gallery-arches {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+.g-item { display: block; text-decoration: none; }
+.g-arch {
+  display: block;
+  padding: 5px;
+  border-radius: 999px 999px 14px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .45);
+  overflow: hidden;
+}
+.g-arch img {
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+  object-fit: cover;
+  border-radius: 999px 999px 10px 10px;
+  transition: transform .7s var(--ease);
+}
+.g-center .g-arch img { aspect-ratio: 3 / 4.6; }
+.g-item:hover .g-arch img { transform: scale(1.045); }
+.g-cap { display: block; margin-top: 10px; font: italic 400 .95rem/1.2 var(--serif); color: var(--muted); }
+
+/* ---------- Jeda Jendela Lukisan Terbuka ---------- */
+.painting-interlude {
+  padding: clamp(54px, 11svh, 96px) 24px;
+  text-align: center;
+  color: #fffdf8;
+  text-shadow: 0 3px 18px rgba(14, 12, 8, .72);
+}
+.painting-interlude p {
+  font: italic 300 clamp(1.35rem, 4.2vw, 1.72rem)/1.5 var(--serif);
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+/* Varian lengkungan kedua yang sedikit lebih landai */
+.arch-folio-soft {
+  border-radius: clamp(130px, 34vw, 220px) clamp(130px, 34vw, 220px) 32px 32px;
+}
+.arch-folio-soft .arch-folio-inner {
+  padding-top: clamp(54px, 11vw, 84px);
+  border-radius: clamp(120px, 32vw, 210px) clamp(120px, 32vw, 210px) 22px 22px;
+}
+
+/* Tanda Kasih */
+.gift-btn { margin-top: 22px; }
+.gift-list { margin-top: 26px; text-align: left; border-top: 1px solid var(--line); }
+.gift-row {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gift-row strong {
+  display: block;
+  margin-top: 3px;
+  font: 500 1.25rem/1.2 var(--serif);
+  letter-spacing: .06em;
+  color: var(--ink);
+  font-variant-numeric: lining-nums;
+}
+.gift-row p { margin-top: 3px; font-size: .86rem; color: var(--muted); }
+.copy-btn {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: 600 .6rem/1 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex: none;
+  transition: background-color .2s, color .2s;
+}
+.copy-btn:hover, .copy-btn.done { background: var(--ink); color: var(--linen-solid); border-color: var(--ink); }
+
+/* RSVP & Ucapan */
+.rsvp-form { margin-top: 28px; text-align: left; }
+.field { margin-bottom: 22px; }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+.field-pair .field { margin-bottom: 0; }
+.rsvp-form label, .rsvp-form legend {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 .6rem/1.4 var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rsvp-form input:not([type="radio"]),
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 1.06rem/1.45 var(--serif);
+}
+.rsvp-form input:focus, .rsvp-form select:focus, .rsvp-form textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+.attendance { border: 0; padding: 0; margin: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices label { margin: 0; position: relative; cursor: pointer; }
+.choices input { position: absolute; opacity: 0; pointer-events: none; }
+.choices span {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font: 600 .6rem/1 var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: background-color .22s, color .22s, border-color .22s;
+}
+.choices input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--linen-solid); }
+.submit-btn { width: 100%; margin-top: 6px; }
+.form-status { margin-top: 12px; font-size: .84rem; color: var(--gold); text-align: center; min-height: 1.2em; }
+
+.wishes { margin-top: 34px; text-align: left; }
+.wishes-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.wishes-head h3 { font: 400 1.48rem/1.1 var(--serif); color: var(--ink); }
+.wish-list { list-style: none; padding: 0; max-height: 360px; overflow-y: auto; }
+.wish-row { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.wish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wish-top strong { font: 500 1.14rem/1.2 var(--serif); color: var(--ink); }
+.wish-tag { font: 600 .56rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.wish-tag.is-no { color: var(--muted); }
+.wish-row p { margin-top: 6px; font-size: .88rem; color: var(--muted); line-height: 1.65; }
+
+/* ---------- Penutup Bebas di Atas Lukisan ---------- */
+.closing-canvas {
+  padding: clamp(54px, 9vw, 84px) 24px 20px;
+  text-align: center;
+  color: var(--cream);
+  text-shadow: 0 3px 18px rgba(14, 12, 8, .72);
+}
+.closing-canvas .kicker { color: var(--gold-light); }
+.closing-names { margin-top: 8px; font: 300 clamp(2.8rem, 9.5vw, 4rem)/1 var(--serif); color: #fffdf8; }
+.closing-names em { font-style: italic; color: var(--gold-light); margin-inline: 8px; }
+.closing-meta {
+  margin-top: 10px;
+  font: 500 .62rem/1.5 var(--sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.credit { display: inline-block; margin-top: 28px; opacity: .85; transition: opacity .25s; }
+.credit:hover { opacity: 1; }
+.credit img { width: 112px; }
+
+/* ---------- Kontrol Mengambang, Toast & Lightbox ---------- */
+.float-controls {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ctrl-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(42, 38, 31, .26);
+  background: rgba(250, 246, 238, .9);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 18px -8px rgba(14, 12, 8, .38);
+  transition: background-color .25s, color .25s;
+}
+.ctrl-btn svg { width: 16px; height: 16px; }
+.ctrl-btn:hover { background: var(--ink); color: var(--linen-solid); }
+
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.eq i { display: block; width: 1.8px; height: 4px; background: currentColor; }
+.eq i:nth-child(2) { height: 9px; }
+.eq i:nth-child(3) { height: 6px; }
+.is-playing .eq i { animation: eq-wave 1s ease-in-out infinite; }
+.is-playing .eq i:nth-child(2) { animation-delay: -.35s; }
+.is-playing .eq i:nth-child(3) { animation-delay: -.65s; }
+@keyframes eq-wave { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 40;
+  transform: translate(-50%, 14px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--linen-solid);
+  font: 600 .66rem/1.4 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.gallery-dialog {
+  width: min(94vw, 680px);
+  max-height: 92vh;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--linen-solid);
+  color: var(--ink);
+}
+.gallery-dialog::backdrop { background: rgba(24, 22, 16, .8); backdrop-filter: blur(5px); }
+.dialog-head, .dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dialog-head { margin-bottom: 12px; }
+.dialog-head h2 { font: italic 400 1.25rem/1.2 var(--serif); }
+.dialog-foot { margin-top: 12px; }
+#gallery-image { width: 100%; max-height: 66vh; object-fit: contain; margin-inline: auto; border-radius: 10px; }
+.link-btn {
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  padding: 0 0 3px;
+  font: 600 .62rem/1.3 var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .schedule-row, .field-pair { grid-template-columns: 1fr; }
+  .sched:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+  .gallery-arches { gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .js [data-reveal] { opacity: 1; translate: none; }
+}

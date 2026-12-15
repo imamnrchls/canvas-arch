@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lembar Kabar//Lilin Waktu//ID
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lilin-waktu-klara-adrian@lembarkabar.web.id
+DTSTAMP:20261215T091500Z
+DTSTART:20270619T083000Z
+DTEND:20270619T143000Z
+SUMMARY:Pernikahan Klara & Adrian
+DESCRIPTION:Akad Nikah (15.30 WIB) dilanjutkan Cocktail & Candlelit Dinner Reception (18.30 WIB) pernikahan Klara Nathania & Adrian Pratama.
+LOCATION:The Glasshouse Courtyard, Jl. Kemang Raya No. 48, Jakarta Selatan
+END:VEVENT
+END:VCALENDAR

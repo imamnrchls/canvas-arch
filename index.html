@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3c3a2d">
+  <meta name="description" content="Undangan Pernikahan Klara Nathania &amp; Adrian Pratama — Sabtu, 19 Juni 2027 di Jakarta.">
+  <title>Klara &amp; Adrian — 19 Juni 2027</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preload" href="assets/lukisan-kanvas.webp" as="image">
+  <link rel="preload" href="assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="invitation.js" defer></script>
+  <noscript><style>#cover { display: none; } body.cover-active { overflow: auto; }</style></noscript>
+</head>
+<body class="cover-active">
+  <!-- Ornamen Botani & Lengkung Organik Halus -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- Pembatas bunga & garis halus -->
+    <symbol id="o-flourish" viewBox="0 0 200 24">
+      <path d="M8 12h68c9 0 15-4 20-7-2 4-1 7 4 7M192 12h-68c-9 0-15-4-20-7 2 4 1 7-4 7" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" opacity=".68"/>
+      <path d="M100 5l2.5 5.2L107.8 12l-5.3 1.8L100 19l-2.5-5.2L92.2 12l5.3-1.8Z" fill="none" stroke="currentColor" stroke-width=".85"/>
+      <circle cx="100" cy="12" r="1.5" fill="currentColor"/>
+    </symbol>
+
+    <!-- Mahkota ranting botani untuk puncak lengkungan -->
+    <symbol id="o-crown" viewBox="0 0 220 46">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 36C48 16 80 12 110 18c30-6 62-2 94 18" stroke-width=".95" opacity=".72"/>
+        <path d="M40 24c-5-9-2-16 5-18 4 7 2 14-5 18Zm26-8c-4-9 0-15 8-14 2 8-1 13-8 14Zm26-3c-2-7 4-12 10-9 0 6-4 9-10 9Z" stroke-width=".8" opacity=".68"/>
+        <path d="M180 24c5-9 2-16-5-18-4 7-2 14 5 18Zm-26-8c4-9 0-15-8-14-2 8 1 13 8 14Zm-26-3c2-7-4-12-10-9 0 6 4 9 10 9Z" stroke-width=".8" opacity=".68"/>
+        <path d="M110 4l2.4 5.8L118 12l-5.6 2.2L110 20l-2.4-5.8L102 12l5.6-2.2Z" fill="currentColor" stroke="none" opacity=".85"/>
+      </g>
+    </symbol>
+
+    <!-- Ranting melengkung halus untuk bahu lengkungan -->
+    <symbol id="o-branch" viewBox="0 0 120 220">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 212C26 164 46 118 70 72 84 44 96 24 106 8" stroke-width=".95"/>
+        <path d="M32 168c-15-4-23-14-24-26 12 2 21 10 24 26Zm5-12c17-3 28-10 35-22-14-3-27 6-35 22Zm12-34c-15-8-23-19-23-32 13 3 21 14 23 32Zm7-15c18-3 30-12 37-25-14-3-28 7-37 25Zm14-35c-12-10-17-22-14-34 12 6 17 18 14 34Zm8-16c15-4 25-13 30-26-13-2-24 8-30 26Z" stroke-width=".8"/>
+        <circle cx="108" cy="7" r="2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+
+    <!-- Ikon atas -->
+    <symbol id="i-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Latar Lukisan Impasto Penuh Layar + Tekstur Kanvas Tenun & Kertas -->
+  <div class="painting-stage" aria-hidden="true">
+    <div class="painting-image"></div>
+    <div class="painting-texture"></div>
+    <div class="painting-veil"></div>
+  </div>
+
+  <!-- ======================== SAMPUL: LENGKUNG VENESIA DI ATAS LUKISAN ======================== -->
+  <section class="cover" id="cover" aria-labelledby="cover-title">
+    <div class="cover-arch">
+      <svg class="arch-branch arch-branch-l" viewBox="0 0 120 220" aria-hidden="true"><use href="#o-branch"/></svg>
+      <svg class="arch-branch arch-branch-r" viewBox="0 0 120 220" aria-hidden="true"><use href="#o-branch"/></svg>
+
+      <div class="cover-top">
+        <svg class="cover-crown" viewBox="0 0 220 46" aria-hidden="true"><use href="#o-crown"/></svg>
+        <p class="kicker">Undangan Pernikahan</p>
+      </div>
+
+      <div class="cover-center">
+        <!-- Medali Oval Monogram (Bukan Kotak!) -->
+        <span class="monogram-crest" aria-hidden="true">
+          <span data-couple-initial="a">K</span><em>&amp;</em><span data-couple-initial="b">A</span>
+        </span>
+        <h1 class="cover-names" id="cover-title">
+          <span data-couple-short="a">Klara</span>
+          <em>&amp;</em>
+          <span data-couple-short="b">Adrian</span>
+        </h1>
+        <p class="cover-date">Sabtu, 19 Juni 2027 · Jakarta</p>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-guest">
+          <span class="kicker">Kepada Yth.</span>
+          <strong id="guest-name">Bapak / Ibu / Saudara/i</strong>
+        </div>
+        <button class="btn-pill btn-pill-glass" id="open-invitation" type="button">Buka Undangan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ISI UNDANGAN — BEBAS KOTAK KAKU ======================== -->
+  <main class="folio" id="undangan" tabindex="-1">
+
+    <!-- 1. PEMBUKA BEBAS LANGSUNG DI ATAS LUKISAN (TANPA KOTAK!) -->
+    <section class="hero-open" id="beranda" aria-labelledby="hero-heading">
+      <div class="hero-content" data-reveal>
+        <svg class="orn-crown-light" viewBox="0 0 220 46" aria-hidden="true"><use href="#o-crown"/></svg>
+        <p class="kicker">The Wedding of</p>
+        <h2 class="hero-names" id="hero-heading">
+          <span data-couple-short="a">Klara</span>
+          <em>&amp;</em>
+          <span data-couple-short="b">Adrian</span>
+        </h2>
+        <p class="hero-date">19 · VI · 2027 — Jakarta</p>
+
+        <blockquote class="hero-verse">
+          <p>“Dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+          <footer>QS. Ar-Rum : 21</footer>
+        </blockquote>
+
+        <div class="countdown" id="countdown" data-event-at="2027-06-19T15:30:00+07:00" role="timer" aria-label="Hitung mundur hari pernikahan">
+          <div><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div><strong id="cd-minutes">00</strong><span>Menit</span></div>
+          <div><strong id="cd-seconds">00</strong><span>Detik</span></div>
+        </div>
+        <p class="countdown-done" id="countdown-ended" hidden>Hari bahagia telah tiba.</p>
+
+        <a class="scroll-whisper" href="#mempelai" aria-label="Gulir ke isi undangan">
+          <span>Gulir ke bawah</span>
+          <i></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. LEMBARAN LENGKUNG KUBAH KERTAS LINEN (MEMPELAI + ACARA + GALERI MENYATU ANGGUN) -->
+    <article class="arch-folio" data-reveal>
+      <div class="arch-folio-inner">
+
+        <!-- BAGIAN A: MEMPELAI -->
+        <section class="folio-part" id="mempelai" aria-labelledby="mempelai-title">
+          <svg class="orn-crown" viewBox="0 0 220 46" aria-hidden="true"><use href="#o-crown"/></svg>
+          <p class="kicker">Mempelai</p>
+          <h2 class="part-title" id="mempelai-title">Dua Hati, Satu Janji</h2>
+          <p class="part-lead">Dengan memohon rahmat dan rida Allah SWT, kami mengundang Bapak, Ibu, dan sahabat terkasih untuk menghadiri hari pernikahan kami.</p>
+
+          <div class="couple-pair">
+            <div class="person">
+              <span class="person-oval" aria-hidden="true" data-couple-initial="a">K</span>
+              <h3 data-couple-name="a">Klara Nathania</h3>
+              <p>Putri pertama dari<br><strong>Bapak Hendrawan Susilo</strong> &amp; <strong>Ibu Maya Lestari</strong></p>
+            </div>
+
+            <span class="pair-amp" aria-hidden="true">&amp;</span>
+
+            <div class="person">
+              <span class="person-oval" aria-hidden="true" data-couple-initial="b">A</span>
+              <h3 data-couple-name="b">Adrian Pratama</h3>
+              <p>Putra kedua dari<br><strong>Bapak Arman Wijaya</strong> &amp; <strong>Ibu Nadia Hartono</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <svg class="part-sep" viewBox="0 0 200 24" aria-hidden="true"><use href="#o-flourish"/></svg>
+
+        <!-- BAGIAN B: WAKTU & TEMPAT -->
+        <section class="folio-part" id="acara" aria-labelledby="acara-title" data-reveal>
+          <p class="kicker">Sabtu, <time datetime="2027-06-19">19 Juni 2027</time></p>
+          <h2 class="part-title" id="acara-title">Waktu &amp; Tempat</h2>
+
+          <div class="schedule-row">
+            <div class="sched">
+              <p class="kicker">Akad Nikah</p>
+              <p class="sched-time"><time datetime="2027-06-19T15:30:00+07:00">15.30 — 17.00 WIB</time></p>
+              <p class="sched-note">Kedatangan tamu mulai 15.00 WIB</p>
+            </div>
+
+            <div class="sched">
+              <p class="kicker">Resepsi &amp; Jamuan</p>
+              <p class="sched-time"><time datetime="2027-06-19T18:30:00+07:00">18.30 — 21.30 WIB</time></p>
+              <p class="sched-note">Makan malam &amp; ramah tamah</p>
+            </div>
+          </div>
+
+          <div class="venue-block">
+            <p class="kicker">Lokasi</p>
+            <h3>The Glasshouse Courtyard</h3>
+            <p>Jl. Kemang Raya No. 48, Kemang, Jakarta Selatan</p>
+            <div class="action-row">
+              <a class="btn-pill btn-pill-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Kemang+Raya+Jakarta+Selatan" target="_blank" rel="noopener noreferrer">Buka Peta</a>
+              <a class="btn-pill btn-pill-outline" href="pernikahan.ics" download>Simpan Kalender</a>
+            </div>
+          </div>
+
+          <div class="dress-line">
+            <span class="kicker">Busana Formal</span>
+            <ul class="dots" aria-label="Palet warna busana">
+              <li style="--c:#f5f0e5" title="Ivory"></li>
+              <li style="--c:#d2c4a8" title="Champagne"></li>
+              <li style="--c:#8f9680" title="Sage"></li>
+              <li style="--c:#3d3a30" title="Olive Tua"></li>
+            </ul>
+          </div>
+        </section>
+
+        <svg class="part-sep" viewBox="0 0 200 24" aria-hidden="true"><use href="#o-flourish"/></svg>
+
+        <!-- BAGIAN C: GALERI 3 LENGKUNGAN -->
+        <section class="folio-part" id="galeri" aria-labelledby="galeri-title" data-reveal>
+          <p class="kicker">Momen</p>
+          <h2 class="part-title" id="galeri-title">Galeri</h2>
+
+          <div class="gallery-arches">
+            <a class="g-item" href="assets/cincin.webp" aria-haspopup="dialog">
+              <span class="g-arch"><img src="assets/cincin.webp" alt="Sepasang cincin emas dan segel lilin" width="560" height="700" loading="lazy"></span>
+              <span class="g-cap">The Rings</span>
+            </a>
+            <a class="g-item g-center" href="assets/pusaka-lilin.jpg" aria-haspopup="dialog">
+              <span class="g-arch"><img src="assets/pusaka-lilin.jpg" alt="Cincin pernikahan di samping lilin menyala" width="1248" height="832" loading="lazy"></span>
+              <span class="g-cap">Candlelight</span>
+            </a>
+            <a class="g-item" href="assets/malam-resepsi.webp" aria-haspopup="dialog">
+              <span class="g-arch"><img src="assets/malam-resepsi.webp" alt="Suasana senja di lokasi jamuan malam" width="1280" height="853" loading="lazy"></span>
+              <span class="g-cap">The Courtyard</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- JEDA JENDELA LUKISAN TERBUKA (MEMBIARKAN LUKISAN BERNAFAS) -->
+    <div class="painting-interlude" data-reveal aria-hidden="true">
+      <svg class="orn-crown-light" viewBox="0 0 220 46"><use href="#o-crown"/></svg>
+      <p>Merayakan sebuah janji di tengah keindahan yang tenang.</p>
+    </div>
+
+    <!-- 3. LEMBARAN LENGKUNG KEDUA (TANDA KASIH + RSVP & UCAPAN) -->
+    <article class="arch-folio arch-folio-soft" data-reveal>
+      <div class="arch-folio-inner">
+
+        <!-- TANDA KASIH -->
+        <section class="folio-part" id="hadiah" data-show-gift="true" aria-labelledby="hadiah-title">
+          <svg class="orn-crown" viewBox="0 0 220 46" aria-hidden="true"><use href="#o-crown"/></svg>
+          <p class="kicker">Doa &amp; Restu</p>
+          <h2 class="part-title" id="hadiah-title">Tanda Kasih</h2>
+          <p class="part-lead">Kehadiran dan doa restu Anda adalah hadiah yang paling berarti bagi kami.</p>
+
+          <button class="btn-pill btn-pill-outline gift-btn" id="gift-toggle" type="button" aria-expanded="false" aria-controls="gift-drawer">
+            Lihat Rekening &amp; Alamat Kado
+          </button>
+
+          <div class="gift-list" id="gift-drawer" hidden>
+            <div class="gift-row">
+              <div>
+                <span class="kicker">BCA · Klara Nathania</span>
+                <strong>1234 5678 90</strong>
+              </div>
+              <button class="copy-btn" type="button" data-copy="1234567890" data-label="rekening BCA">Salin</button>
+            </div>
+            <div class="gift-row">
+              <div>
+                <span class="kicker">Mandiri · Adrian Pratama</span>
+                <strong>1370 0098 7654 3</strong>
+              </div>
+              <button class="copy-btn" type="button" data-copy="1370009876543" data-label="rekening Mandiri">Salin</button>
+            </div>
+            <div class="gift-row">
+              <div>
+                <span class="kicker">Alamat Kado</span>
+                <p>Apartemen Senopati Suites, Jl. Senopati No. 41, Jakarta Selatan</p>
+              </div>
+              <button class="copy-btn" type="button" data-copy="Klara & Adrian, Apartemen Senopati Suites, Jl. Senopati No. 41, Jakarta Selatan" data-label="alamat">Salin</button>
+            </div>
+          </div>
+        </section>
+
+        <svg class="part-sep" viewBox="0 0 200 24" aria-hidden="true"><use href="#o-flourish"/></svg>
+
+        <!-- RSVP & UCAPAN -->
+        <section class="folio-part" id="rsvp" aria-labelledby="rsvp-title" data-reveal>
+          <p class="kicker">Mohon Konfirmasi Sebelum 10 Juni 2027</p>
+          <h2 class="part-title" id="rsvp-title">RSVP &amp; Ucapan</h2>
+
+          <form class="rsvp-form" id="rsvp-form" novalidate>
+            <div class="field">
+              <label for="rsvp-name">Nama Tamu</label>
+              <input id="rsvp-name" name="name" autocomplete="name" maxlength="100" placeholder="Nama lengkap Anda" required>
+            </div>
+
+            <div class="field-pair">
+              <fieldset class="attendance">
+                <legend>Kehadiran</legend>
+                <div class="choices">
+                  <label><input type="radio" name="attendance" value="yes" checked><span>Hadir</span></label>
+                  <label><input type="radio" name="attendance" value="no"><span>Berhalangan</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field" id="guest-count">
+                <label for="count">Jumlah Tamu</label>
+                <select id="count" name="count">
+                  <option value="1">1 orang</option>
+                  <option value="2" selected>2 orang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Ucapan &amp; Doa</label>
+              <textarea id="message" name="message" rows="3" maxlength="500" placeholder="Tuliskan doa restu untuk Klara &amp; Adrian..."></textarea>
+            </div>
+
+            <button class="btn-pill btn-pill-dark submit-btn" type="submit">Kirim Konfirmasi</button>
+            <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="wishes">
+            <div class="wishes-head">
+              <h3>Ucapan Tamu</h3>
+              <span class="kicker" id="guestbook-summary" aria-live="polite"></span>
+            </div>
+            <ul class="wish-list" id="guest-wishes"></ul>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- PENUTUP BEBAS DI ATAS LUKISAN -->
+    <footer class="closing-canvas" data-reveal>
+      <svg class="orn-crown-light" viewBox="0 0 220 46" aria-hidden="true"><use href="#o-crown"/></svg>
+      <p class="kicker">Terima Kasih</p>
+      <p class="closing-names">
+        <span data-couple-short="a">Klara</span> <em>&amp;</em> <span data-couple-short="b">Adrian</span>
+      </p>
+      <p class="closing-meta">19 Juni 2027 · Jakarta · <span id="couple-hashtag">#KlaraAdrian</span></p>
+      <a class="credit" href="https://www.lembarkabar.web.id/" target="_blank" rel="noopener">
+        <img src="assets/lembar-kabar-kredit.png" alt="Lembar Kabar" width="464" height="96">
+      </a>
+    </footer>
+  </main>
+
+  <!-- Kontrol Mengambang Minimal -->
+  <div class="float-controls" id="float-controls" hidden>
+    <button class="ctrl-btn" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar atau jeda musik latar" title="Musik Latar">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <a class="ctrl-btn" id="to-top" href="#beranda" aria-label="Kembali ke atas" title="Kembali ke atas" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg>
+    </a>
+  </div>
+
+  <audio id="bg-music" loop preload="none"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox Galeri -->
+  <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-caption">
+    <div class="dialog-head">
+      <h2 id="gallery-caption">Galeri</h2>
+      <form method="dialog"><button class="link-btn" type="submit">Tutup</button></form>
+    </div>
+    <img id="gallery-image" alt="">
+    <div class="dialog-foot">
+      <button class="link-btn" id="gallery-prev" type="button">&larr; Sebelumnya</button>
+      <span class="kicker" id="gallery-counter" aria-live="polite"></span>
+      <button class="link-btn" id="gallery-next" type="button">Berikutnya &rarr;</button>
+    </div>
+  </dialog>
+</body>
+</html>
