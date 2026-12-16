@@ -20,7 +20,7 @@
     <!-- Pembatas bunga & garis halus -->
     <symbol id="o-flourish" viewBox="0 0 200 24">
       <path d="M8 12h68c9 0 15-4 20-7-2 4-1 7 4 7M192 12h-68c-9 0-15-4-20-7 2 4 1 7-4 7" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" opacity=".68"/>
-      <path d="M100 5l2.5 5.2L107.8 12l-5.3 1.8L100 19l-2.5-5.2L92.2 12l5.3-1.8Z" fill="none" stroke="currentColor" stroke-width=".85"/>
+      <path class="orn-gem" d="M100 5l2.5 5.2L107.8 12l-5.3 1.8L100 19l-2.5-5.2L92.2 12l5.3-1.8Z" fill="none" stroke="currentColor" stroke-width=".85"/>
       <circle cx="100" cy="12" r="1.5" fill="currentColor"/>
     </symbol>
 
@@ -30,7 +30,7 @@
         <path d="M16 36C48 16 80 12 110 18c30-6 62-2 94 18" stroke-width=".95" opacity=".72"/>
         <path d="M40 24c-5-9-2-16 5-18 4 7 2 14-5 18Zm26-8c-4-9 0-15 8-14 2 8-1 13-8 14Zm26-3c-2-7 4-12 10-9 0 6-4 9-10 9Z" stroke-width=".8" opacity=".68"/>
         <path d="M180 24c5-9 2-16-5-18-4 7-2 14 5 18Zm-26-8c4-9 0-15-8-14-2 8 1 13 8 14Zm-26-3c2-7-4-12-10-9 0 6 4 9 10 9Z" stroke-width=".8" opacity=".68"/>
-        <path d="M110 4l2.4 5.8L118 12l-5.6 2.2L110 20l-2.4-5.8L102 12l5.6-2.2Z" fill="currentColor" stroke="none" opacity=".85"/>
+        <path class="orn-star" d="M110 4l2.4 5.8L118 12l-5.6 2.2L110 20l-2.4-5.8L102 12l5.6-2.2Z" fill="currentColor" stroke="none" opacity=".85"/>
       </g>
     </symbol>
 
@@ -393,6 +393,7 @@
 
   <audio id="bg-music" loop preload="none"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="scroll-thread" aria-hidden="true"><i></i></div>
 
   <!-- Lightbox Galeri -->
   <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-caption">

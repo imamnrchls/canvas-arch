@@ -952,6 +952,192 @@ body:not(.cover-active) .folio { opacity: 1; transition: opacity .95s var(--ease
   .gallery-arches { gap: 10px; }
 }
 
+/* ==========================================================================
+   ORNAMEN HIDUP & MIKRO-INTERAKSI
+   ========================================================================== */
+
+/* ---------- Benang emas penanda progres gulir ---------- */
+.scroll-thread {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+body:not(.cover-active) .scroll-thread { opacity: 1; }
+.scroll-thread i {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, transparent, var(--gold-light) 30%, #fff3d6);
+  box-shadow: 0 0 10px rgba(235, 221, 184, .7);
+}
+
+/* ---------- Muncul saat digulir (diberi data-a oleh invitation.js) ---------- */
+.js [data-a] { transition: opacity .9s var(--ease) var(--d, 0s), translate .9s var(--ease) var(--d, 0s), scale .9s var(--ease) var(--d, 0s), filter 1.1s var(--ease) var(--d, 0s), clip-path 1.5s var(--ease) var(--d, 0s); }
+.js [data-a="unveil"]:not(.is-in) { opacity: 0; clip-path: inset(0 49% 0 49%); }
+.js [data-a="unveil"].is-in { clip-path: inset(-20% -10% -20% -10%); }
+.js [data-a="rise"]:not(.is-in) { opacity: 0; translate: 0 22px; }
+.js [data-a="pop"] { transition-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+.js [data-a="pop"]:not(.is-in) { opacity: 0; scale: .3; }
+.js [data-a="blur"]:not(.is-in) { opacity: 0; filter: blur(10px); translate: 0 10px; }
+
+/* ---------- Ornamen yang terus bernapas ---------- */
+/* Bintang di puncak setiap mahkota berkelip */
+.orn-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+/* Permata di tengah pembatas berputar pelan */
+.orn-gem {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gem-turn 6s ease-in-out infinite;
+}
+@keyframes gem-turn {
+  0%, 100% { transform: rotate(0) scale(1); opacity: 1; }
+  50% { transform: rotate(45deg) scale(.82); opacity: .6; }
+}
+
+/* Medali inisial mempelai mengapung & memancarkan cincin */
+.person-oval { position: relative; animation: oval-float 5s ease-in-out infinite; }
+.person + .pair-amp + .person .person-oval { animation-delay: -2.5s; }
+.person-oval::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px solid rgba(162, 137, 91, .45);
+  opacity: 0;
+  animation: crest-ring 4.5s ease-out 1s infinite;
+}
+.person + .pair-amp + .person .person-oval::after { animation-delay: 3.2s; }
+@keyframes oval-float { 50% { transform: translateY(-5px); } }
+
+/* Ampersand berayun dengan kilau emas */
+.pair-amp, .closing-names em {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, #f3e3b6 50%, var(--gold) 60%, var(--gold) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gold-shimmer 5s ease-in-out infinite;
+}
+.pair-amp { display: inline-block; }
+.closing-names em {
+  display: inline-block;
+  background-image: linear-gradient(100deg, var(--gold-light) 0%, var(--gold-light) 40%, #fffaf0 50%, var(--gold-light) 60%, var(--gold-light) 100%);
+}
+@keyframes gold-shimmer { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+
+/* Serbuk emas di jeda lukisan & penutup */
+.painting-interlude, .closing-canvas { position: relative; }
+.dust { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff6dc;
+  box-shadow: 0 0 6px 1px rgba(255, 238, 190, .75);
+  opacity: 0;
+  animation: float-sparkle 7s ease-in-out var(--d) infinite;
+}
+
+/* Hitung mundur: angka bergulir halus saat berganti */
+.countdown strong.tick { animation: digit-tick .5s var(--ease); }
+@keyframes digit-tick {
+  0% { opacity: .2; transform: translateY(-8px); filter: blur(2px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- Mikro-interaksi ---------- */
+/* Tombol: kilau menyapu & sedikit terangkat saat disentuh */
+.btn-pill-dark::after, .btn-pill-outline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 248, 228, .38) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .8s var(--ease);
+  pointer-events: none;
+}
+.btn-pill-dark:hover::after, .btn-pill-outline:hover::after { transform: translateX(120%); }
+.btn-pill-dark:hover, .btn-pill-outline:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(42, 38, 31, .55); }
+
+/* Galeri: lengkung terangkat, bingkai menyala keemasan */
+.g-arch { transition: transform .6s var(--ease), border-color .5s, box-shadow .6s var(--ease); }
+.g-item:hover .g-arch, .g-item:focus-visible .g-arch {
+  transform: translateY(-6px);
+  border-color: rgba(162, 137, 91, .55);
+  box-shadow: 0 18px 30px -18px rgba(42, 38, 31, .5), 0 0 0 4px rgba(235, 221, 184, .28);
+}
+.g-cap { transition: letter-spacing .6s var(--ease), color .4s; }
+.g-item:hover .g-cap { letter-spacing: .06em; color: var(--gold); }
+
+/* Palet busana: titik terangkat dengan cincin */
+.dots li { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .35s; }
+.js .dots li[data-a] { transition: opacity .7s var(--ease) var(--d), scale .7s cubic-bezier(.3, 1.6, .5, 1) var(--d), transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .35s; }
+.dots li:hover { transform: translateY(-4px) scale(1.15); box-shadow: 0 0 0 3px var(--linen-solid), 0 0 0 4px rgba(162, 137, 91, .55); }
+
+/* Tanda kasih: baris berpendar saat disalin */
+.gift-row { transition: background-color .5s; border-radius: 4px; }
+.gift-row.flash { animation: row-flash 1.4s ease-out; }
+@keyframes row-flash { 0% { background-color: rgba(235, 221, 184, .55); } 100% { background-color: transparent; } }
+.copy-btn { transition: background-color .2s, color .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.copy-btn.done { animation: copy-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+.copy-btn.done::before { content: "✓ "; }
+@keyframes copy-pop { 0% { transform: scale(.85); } 100% { transform: none; } }
+
+/* RSVP: garis emas tumbuh dari tengah saat mengetik */
+.field { position: relative; }
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform .6s var(--ease);
+  pointer-events: none;
+}
+.field:focus-within::after { transform: scaleX(1); }
+.rsvp-form label { transition: color .3s; }
+.field:focus-within label { color: var(--gold); }
+
+/* Pilihan kehadiran memantul saat dipilih */
+.choices input:checked + span { animation: choice-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+.choices span:hover { border-color: var(--ink); }
+@keyframes choice-pop { 0% { transform: scale(.92); } 100% { transform: none; } }
+
+/* Kelopak beterbangan saat konfirmasi terkirim */
+.petal {
+  position: fixed;
+  z-index: 40;
+  width: 9px;
+  height: 13px;
+  border-radius: 80% 0 80% 0;
+  background: var(--pc, #ebddb8);
+  pointer-events: none;
+  animation: petal-fly 1.6s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes petal-fly {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(.6); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(1); }
+}
+
+/* Ucapan tamu masuk berurutan */
+.wish-row { animation: rise-in .7s var(--ease) both; }
+.wish-row:nth-child(2) { animation-delay: .08s; }
+.wish-row:nth-child(3) { animation-delay: .16s; }
+.wish-row:nth-child(4) { animation-delay: .24s; }
+.wish-row:nth-child(n+5) { animation-delay: .32s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

@@ -67,6 +67,8 @@ document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
     if (!ok) return;
     btn.classList.add("done");
     btn.textContent = "Tersalin";
+    const row = btn.closest(".gift-row");
+    if (row) { row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash"); }
     window.clearTimeout(timer);
     timer = window.setTimeout(() => { btn.classList.remove("done"); btn.textContent = idle; }, 2200);
   });
@@ -284,7 +286,13 @@ function updateCountdown() {
   const rem = Math.max(0, Math.ceil((eventTs - Date.now()) / 1000));
   if (!rem) { countdownEl.hidden = true; countdownEnded.hidden = false; return; }
   const vals = [Math.floor(rem / 86400), Math.floor(rem / 3600) % 24, Math.floor(rem / 60) % 60, rem % 60];
-  cdIds.forEach((el, i) => { el.textContent = String(vals[i]).padStart(2, "0"); });
+  cdIds.forEach((el, i) => {
+    const next = String(vals[i]).padStart(2, "0");
+    if (el.textContent === next) return;
+    el.textContent = next;
+    if (reduceMotion.matches) return;
+    el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+  });
   window.setTimeout(updateCountdown, Math.max(30, (eventTs - Date.now()) % 1000 + 20));
 }
 updateCountdown();
@@ -428,8 +436,83 @@ form.addEventListener("submit", (e) => {
     localStorage.setItem(storageKey, JSON.stringify(entry));
     statusEl.textContent = "Terima kasih, konfirmasi dan ucapan Anda telah tersimpan.";
     showToast("Konfirmasi tersimpan");
+    burstPetals(form.querySelector(".submit-btn"));
   } catch {
     statusEl.textContent = "Konfirmasi tercatat.";
   }
   renderWishes();
 });
+
+/* 8. Ornamen hidup & mikro-interaksi */
+const motionOk = !reduceMotion.matches && "IntersectionObserver" in window;
+
+// Elemen yang muncul bertahap saat digulir (lihat [data-a] di styles.css)
+const animGroups = [
+  ["unveil", ".folio .orn-crown, .part-sep, .painting-interlude .orn-crown-light, .closing-canvas .orn-crown-light"],
+  ["rise", ".person, .sched, .venue-block, .dress-line, .g-item, .gift-row, .rsvp-form > .field, .field-pair > *"],
+  ["pop", ".pair-amp, .dots li"],
+  ["blur", ".painting-interlude p, .closing-names"],
+];
+const animEls = [];
+for (const [type, sel] of animGroups) {
+  document.querySelectorAll(sel).forEach((el) => {
+    el.dataset.a = type;
+    const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+    el.style.setProperty("--d", `${Math.max(0, sibs.indexOf(el)) * 0.12}s`);
+    animEls.push(el);
+  });
+}
+if (motionOk) {
+  const animObs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-in");
+      animObs.unobserve(e.target);
+    }
+  }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
+  animEls.forEach((el) => animObs.observe(el));
+} else {
+  animEls.forEach((el) => el.classList.add("is-in"));
+}
+
+// Serbuk emas melayang di jeda lukisan & penutup
+if (!reduceMotion.matches) {
+  document.querySelectorAll(".painting-interlude, .closing-canvas").forEach((host) => {
+    const dust = document.createElement("div");
+    dust.className = "dust";
+    dust.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 9; i++) {
+      const p = document.createElement("i");
+      p.style.cssText = `--x:${8 + Math.random() * 84}%;--y:${20 + Math.random() * 70}%;--s:${1.5 + Math.random() * 1.8}px;--d:${(Math.random() * 7).toFixed(2)}s`;
+      dust.append(p);
+    }
+    host.prepend(dust);
+  });
+}
+
+// Benang emas penanda progres gulir
+const thread = document.querySelector(".scroll-thread i");
+let threadRaf = 0;
+function updateThread() {
+  threadRaf = 0;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  thread.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+}
+window.addEventListener("scroll", () => { if (!threadRaf) threadRaf = requestAnimationFrame(updateThread); }, { passive: true });
+updateThread();
+
+// Kelopak beterbangan dari tombol saat RSVP terkirim
+function burstPetals(origin) {
+  if (!origin || reduceMotion.matches) return;
+  const r = origin.getBoundingClientRect();
+  const colors = ["#ebddb8", "#f5f0e5", "#d2c4a8", "#e9cfc4", "#fffaf0"];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement("span");
+    p.className = "petal";
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+    const dist = 90 + Math.random() * 140;
+    p.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--pc:${colors[i % colors.length]};--tx:${(Math.cos(angle) * dist).toFixed(0)}px;--ty:${(Math.sin(angle) * dist + 60).toFixed(0)}px;--r:${(Math.random() * 540 - 270).toFixed(0)}deg;animation-delay:${(Math.random() * 0.12).toFixed(2)}s`;
+    document.body.append(p);
+    p.addEventListener("animationend", () => p.remove(), { once: true });
+  }
+}
