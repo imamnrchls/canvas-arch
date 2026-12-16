@@ -226,14 +226,18 @@ async function openInvitation() {
     return;
   }
 
+  // "Melangkah menembus lengkung": luruh → menembus → hadir (lihat styles.css)
+  window.scrollTo({ top: 0, behavior: "instant" });
+  document.body.classList.add("is-entering");
   cover.classList.add("is-leaving");
   document.body.classList.remove("cover-active");
-  floatControls.hidden = false;
-  window.scrollTo({ top: 0, behavior: "instant" });
 
-  await new Promise((r) => window.setTimeout(r, 1020));
+  await new Promise((r) => window.setTimeout(r, 2000));
   cover.hidden = true;
   mainEl.focus({ preventScroll: true });
+
+  await new Promise((r) => window.setTimeout(r, 1400));
+  floatControls.hidden = false;
 }
 
 openBtn.addEventListener("click", openInvitation);

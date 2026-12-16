@@ -64,11 +64,12 @@ main:focus { outline: none; }
   position: absolute;
   inset: -3%;
   background: #3d3b2e url("assets/lukisan-kanvas.webp") center 46% / cover no-repeat;
-  transform: scale(1.06);
-  transition: transform 1.6s var(--ease);
+  transform: scale(1);
+  transition: transform 2.8s cubic-bezier(.62, 0, .22, 1);
   will-change: transform;
 }
-body:not(.cover-active) .painting-image { transform: scale(1); }
+/* Kamera "melangkah maju" menembus lengkung */
+body:not(.cover-active) .painting-image { transform: scale(1.05); }
 .painting-texture {
   position: absolute;
   inset: 0;
@@ -143,8 +144,8 @@ body:not(.cover-active) .painting-image { transform: scale(1); }
 }
 .cover.is-leaving {
   opacity: 0;
-  transform: translateY(-24px);
   pointer-events: none;
+  transition: opacity .9s ease 1.05s;
 }
 
 /* Lengkung Kubah Venesia (Pengganti Kotak Sampul) */
@@ -368,6 +369,136 @@ body:not(.cover-active) .painting-image { transform: scale(1); }
   pointer-events: none;
 }
 @keyframes btn-shine { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+
+/* ==========================================================================
+   TRANSISI "MELANGKAH MENEMBUS LENGKUNG" — SAMPUL → ISI (± 3 detik)
+   1) Luruh   : riak tombol, teks larut ke atas, ornamen tergambar mundur
+   2) Menembus: lengkung membesar melewati kamera, cahaya hangat merekah
+   3) Hadir   : isi pembuka muncul berurutan dengan koreografi
+   ========================================================================== */
+.cover.is-leaving { --out: cubic-bezier(.55, 0, .45, 1); }
+
+/* 1 · Riak lembut dari tombol */
+#open-invitation::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: rgba(255, 250, 236, .55);
+  opacity: 0;
+  pointer-events: none;
+}
+.cover.is-leaving #open-invitation::before { animation: ripple .7s ease-out forwards; }
+@keyframes ripple { from { opacity: .9; transform: scale(0); } to { opacity: 0; transform: scale(22); } }
+
+/* 1 · Teks larut ke atas berurutan dari bawah */
+.cover.is-leaving #open-invitation  { animation: dissolve-up .6s var(--out) .18s forwards; }
+.cover.is-leaving .cover-guest      { animation: dissolve-up .6s var(--out) .26s forwards; }
+.cover.is-leaving .cover-date       { animation: dissolve-up .6s var(--out) .34s forwards; }
+.cover.is-leaving .cover-names      { animation: dissolve-up .7s var(--out) .42s forwards; }
+.cover.is-leaving .monogram-crest   { animation: crest-out .5s ease-in .4s forwards; }
+.cover.is-leaving .monogram-crest::after { animation: none; opacity: 0; }
+.cover.is-leaving .cover-top .kicker { animation: dissolve-up .6s var(--out) .56s forwards; }
+@keyframes dissolve-up { to { opacity: 0; transform: translateY(-14px); filter: blur(6px); } }
+@keyframes crest-out   { to { opacity: 0; transform: scale(1.12); background-color: transparent; box-shadow: none; } }
+
+/* 1 · Ornamen tergambar mundur, kuncup & bintang menguncup */
+.cover.is-leaving .draw { animation: undraw .75s ease-in .1s forwards; }
+.cover.is-leaving .arch-branch .leaf { animation-delay: calc(.05s + (5 - var(--i)) * .05s); }
+@keyframes undraw { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+.cover.is-leaving .crown-star,
+.cover.is-leaving .arch-branch .bud { animation: shrink .5s ease-in forwards; }
+@keyframes shrink { to { opacity: 0; transform: scale(0) rotate(90deg); } }
+
+/* 1 · Serbuk emas terangkat naik */
+.cover.is-leaving .cover-sparkles i { animation: sparkle-lift 1.3s ease-out calc(var(--d) * .05) forwards; }
+@keyframes sparkle-lift {
+  0%   { opacity: 0; transform: translateY(0) scale(.6); }
+  30%  { opacity: 1; transform: translateY(-40px) scale(1.4); }
+  100% { opacity: 0; transform: translateY(-190px) scale(.3); }
+}
+
+/* 2 · Garis dalam menyala keemasan lalu melebar */
+.cover.is-leaving .arch-inner-line { animation: inner-flare 1.1s ease-out .45s forwards; }
+@keyframes inner-flare {
+  0%   { opacity: 1; border-color: rgba(235, 221, 184, .4); }
+  35%  { opacity: 1; border-color: rgba(255, 240, 200, .95); box-shadow: 0 0 30px rgba(255, 236, 190, .45), inset 0 0 30px rgba(255, 236, 190, .25); }
+  100% { opacity: 0; transform: scale(1.12); border-color: rgba(255, 240, 200, .6); }
+}
+
+/* 2 · Lengkung membesar melewati kamera */
+.cover.is-leaving .cover-arch {
+  transform-origin: 50% 42%;
+  animation: arch-through 1.7s cubic-bezier(.7, 0, .2, 1) .55s forwards;
+}
+@keyframes arch-through {
+  0%   { transform: none; opacity: 1; filter: none; }
+  60%  { opacity: .85; }
+  100% { transform: scale(2.8); opacity: 0; filter: blur(3px); }
+}
+
+/* 2 · Cahaya hangat merekah dari balik lengkung */
+.passage-light {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, rgba(255, 244, 218, .62) 0%, rgba(255, 232, 186, .22) 45%, transparent 75%);
+  mix-blend-mode: soft-light;
+}
+body.is-entering .passage-light { animation: passage-glow 2.4s ease-in-out .6s both; }
+@keyframes passage-glow {
+  0%   { opacity: 0; transform: scale(.6); }
+  45%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+body.is-entering .painting-veil { animation: veil-breathe 2.6s ease-in-out .5s both; }
+@keyframes veil-breathe { 45% { opacity: .55; } }
+
+/* 3 · Isi pembuka hadir dengan koreografi */
+.hero-names > * { display: inline-block; }
+body.is-entering .hero-content { transition-duration: 0s; }
+body.is-entering .orn-crown-light { animation: crown-unveil 1.3s var(--ease) 1.55s both; }
+body.is-entering .hero-content > .kicker { animation: kicker-settle 1.3s var(--ease) 1.75s both; }
+body.is-entering .hero-names > [data-couple-short="a"] { animation: name-from-left 1.4s var(--ease) 1.9s both; }
+body.is-entering .hero-names > [data-couple-short="b"] { animation: name-from-right 1.4s var(--ease) 1.9s both; }
+body.is-entering .hero-names > em { animation: amp-bloom 1.2s cubic-bezier(.3, 1.4, .5, 1) 2.15s both; }
+body.is-entering .hero-date { animation: kicker-settle 1.2s var(--ease) 2.35s both; }
+body.is-entering .hero-verse { animation: blur-rise 1.3s var(--ease) 2.55s both; }
+body.is-entering .countdown { animation: line-grow 1.2s var(--ease) 2.75s both; }
+body.is-entering .countdown > div { animation: rise-in .9s var(--ease) calc(2.85s + var(--n, 0) * .1s) both; }
+body.is-entering .countdown > div:nth-child(2) { --n: 1; }
+body.is-entering .countdown > div:nth-child(3) { --n: 2; }
+body.is-entering .countdown > div:nth-child(4) { --n: 3; }
+body.is-entering .scroll-whisper { animation: rise-in 1s var(--ease) 3.4s both; }
+
+@keyframes crown-unveil {
+  from { opacity: 0; clip-path: inset(0 50% 0 50%); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes kicker-settle {
+  from { opacity: 0; letter-spacing: .7em; filter: blur(4px); }
+  to   { opacity: 1; filter: none; }
+}
+@keyframes name-from-left {
+  from { opacity: 0; transform: translateX(-34px); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes name-from-right {
+  from { opacity: 0; transform: translateX(34px); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes amp-bloom {
+  from { opacity: 0; transform: scale(.4) rotate(-14deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes line-grow {
+  from { border-top-color: transparent; }
+  to   { border-top-color: rgba(250, 246, 238, .26); }
+}
 
 /* ==========================================================================
    FOLIO UNDANGAN — BEBAS KOTAK, MENGALIR ORGANIK DI ATAS LUKISAN
