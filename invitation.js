@@ -291,18 +291,7 @@ updateCountdown();
 
 /* 6. Tanda Kasih & Lightbox Galeri */
 const giftSection = document.querySelector("#hadiah");
-const giftToggle = document.querySelector("#gift-toggle");
-const giftDrawer = document.querySelector("#gift-drawer");
-if (giftSection?.dataset.showGift === "false") {
-  giftSection.hidden = true;
-} else {
-  giftToggle?.addEventListener("click", () => {
-    const expanded = giftToggle.getAttribute("aria-expanded") === "true";
-    giftToggle.setAttribute("aria-expanded", String(!expanded));
-    giftDrawer.hidden = expanded;
-    giftToggle.textContent = expanded ? "Lihat Rekening & Alamat Kado" : "Sembunyikan Tanda Kasih";
-  });
-}
+if (giftSection?.dataset.showGift === "false") giftSection.hidden = true;
 
 const gItems = [...document.querySelectorAll(".g-item")];
 const dialog = document.querySelector("#gallery-dialog");

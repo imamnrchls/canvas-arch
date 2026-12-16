@@ -742,7 +742,6 @@ body:not(.cover-active) .folio { opacity: 1; transition: opacity .95s var(--ease
 }
 
 /* Tanda Kasih */
-.gift-btn { margin-top: 22px; }
 .gift-list { margin-top: 26px; text-align: left; border-top: 1px solid var(--line); }
 .gift-row {
   padding-block: 16px;
