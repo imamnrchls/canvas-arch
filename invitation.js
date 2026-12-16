@@ -516,3 +516,28 @@ function burstPetals(origin) {
     p.addEventListener("animationend", () => p.remove(), { once: true });
   }
 }
+
+// Kunang-kunang melayang & berkedip di atas lukisan (di belakang semua konten)
+if (!reduceMotion.matches) {
+  const stage = document.querySelector(".painting-stage");
+  const swarm = document.createElement("div");
+  swarm.className = "fireflies";
+  const count = innerWidth < 640 ? 16 : 26;
+  const rnd = (min, max) => min + Math.random() * (max - min);
+  const off = () => `${rnd(-90, 90).toFixed(0)}px`;
+  for (let i = 0; i < count; i++) {
+    const f = document.createElement("i");
+    f.className = "firefly";
+    // Lebih banyak di bagian bawah (rerumputan & tepi danau), sebagian di atas
+    const y = Math.random() < 0.7 ? rnd(48, 96) : rnd(8, 48);
+    f.style.cssText = [
+      `--x:${rnd(2, 98).toFixed(1)}%`, `--y:${y.toFixed(1)}%`,
+      `--s:${rnd(2.2, 4).toFixed(1)}px`,
+      `--dx1:${off()}`, `--dy1:${off()}`, `--dx2:${off()}`, `--dy2:${off()}`, `--dx3:${off()}`, `--dy3:${off()}`,
+      `--dur:${rnd(14, 26).toFixed(1)}s`, `--delay:${rnd(-20, 0).toFixed(1)}s`,
+      `--blink:${rnd(2.6, 5.2).toFixed(1)}s`, `--bdelay:${rnd(-5, 0).toFixed(1)}s`,
+    ].join(";");
+    swarm.append(f);
+  }
+  stage.append(swarm);
+}

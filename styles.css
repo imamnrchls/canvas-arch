@@ -1145,7 +1145,7 @@ body:not(.cover-active) .scroll-thread { opacity: 1; }
 .hero-portrait img, .person-photo img, .closing-portrait img { filter: sepia(.28) saturate(.9) contrast(1.03); }
 
 /* ---------- Hero: foto pasangan dalam lengkung bermahkota ---------- */
-.orn-crown-light + .hero-portrait { margin-top: -6px; }
+.orn-crown-light + .hero-portrait { margin-top: clamp(8px, 1.4svh, 14px); }
 .hero-portrait {
   position: relative;
   width: clamp(200px, 56vw, 260px);
@@ -1273,6 +1273,79 @@ body.is-entering .hero-portrait { animation: portrait-unveil 1.5s cubic-bezier(.
   border-radius: inherit;
   box-shadow: inset 0 0 0 5px rgba(36, 32, 24, .35);
   pointer-events: none;
+}
+
+/* ==========================================================================
+   HERO MUAT SATU LAYAR — semua ukuran mengikuti tinggi layar (svh)
+   ========================================================================== */
+.hero-open {
+  height: 100svh;
+  min-height: 0;
+  padding-block: clamp(10px, 2.2svh, 28px);
+}
+.hero-content { padding: 0 14px; }
+.hero-open .orn-crown-light { width: clamp(110px, 17svh, 164px); height: clamp(22px, 3.4svh, 34px); margin-bottom: clamp(2px, .8svh, 10px); }
+.hero-portrait { width: min(56vw, 250px, 25svh); margin: 0 auto clamp(10px, 2.2svh, 24px); }
+.hero-portrait::before { inset: clamp(-11px, -1.2svh, -7px); }
+.hero-names { margin-top: clamp(4px, .8svh, 10px); font-size: clamp(2.3rem, min(12vw, 7.4svh), 5rem); }
+.hero-date { margin-top: clamp(6px, 1.2svh, 14px); }
+.hero-verse { margin-top: clamp(10px, 2.2svh, 26px); }
+.hero-verse p { font-size: clamp(1.02rem, min(3.8vw, 2.5svh), 1.45rem); line-height: 1.45; }
+.hero-verse footer { margin-top: clamp(3px, .6svh, 8px); }
+.countdown { margin-top: clamp(12px, 2.4svh, 30px); padding-top: clamp(10px, 2svh, 22px); }
+.countdown strong { font-size: clamp(1.5rem, min(5.8vw, 4.2svh), 2.6rem); }
+.countdown span { margin-top: clamp(3px, .6svh, 6px); }
+.scroll-whisper { margin-top: clamp(10px, 2.2svh, 30px); gap: clamp(5px, 1svh, 10px); }
+.scroll-whisper i { height: clamp(16px, 3.4svh, 34px); }
+
+/* Layar sangat pendek (mis. ponsel lanskap): sembunyikan elemen sekunder */
+@media (max-height: 560px) {
+  .hero-verse footer, .scroll-whisper span { display: none; }
+}
+@media (max-height: 460px) {
+  .hero-verse { display: none; }
+}
+
+/* ==========================================================================
+   KUNANG-KUNANG — melayang & berkedip di atas lukisan (dibuat oleh invitation.js)
+   ========================================================================== */
+.fireflies { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.firefly {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  animation: ff-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+.firefly::before, .firefly::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  animation: ff-blink var(--blink) ease-in-out var(--bdelay) infinite;
+}
+/* Inti cahaya */
+.firefly::after {
+  inset: 0;
+  background: #fffbd2;
+  box-shadow: 0 0 4px 1px #fff4a3, 0 0 10px 3px rgba(232, 236, 120, .55);
+}
+/* Pendar lembut di sekitarnya */
+.firefly::before {
+  inset: calc(var(--s) * -4);
+  background: radial-gradient(circle, rgba(240, 240, 150, .32) 0%, rgba(220, 230, 120, .1) 45%, transparent 70%);
+}
+@keyframes ff-drift {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(var(--dx1), var(--dy1)); }
+  66%  { transform: translate(var(--dx2), var(--dy2)); }
+  100% { transform: translate(var(--dx3), var(--dy3)); }
+}
+@keyframes ff-blink {
+  0%, 100% { opacity: 0; transform: scale(.6); }
+  12% { opacity: .2; }
+  30%, 46% { opacity: 1; transform: scale(1); }
+  70% { opacity: .15; transform: scale(.75); }
 }
 
 @media (prefers-reduced-motion: reduce) {
