@@ -1,0 +1,17 @@
+{
+  "title": "Gymnopedie No. 1",
+  "composer": "Erik Satie (1888, public domain)",
+  "artist": "Kevin MacLeod (incompetech.com)",
+  "isrc": "USUAN1100787",
+  "uploaded": "2011-01-10",
+  "instruments": "Piano",
+  "bpm": "77",
+  "fit": "Solo piano by Satie, a contemporary of the Impressionist painters, for a calm, painterly lakeside invitation",
+  "recording": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787",
+  "catalog": "https://incompetech.com/music/royalty-free/pieces.json",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
+  "sourceSHA256": "8cba6bb3da51066ad39520ec218a327bb6222d8fb32bc52f28a1e90b67756f70",
+  "edits": "Complete track, converted from 320 kbps to 128 kbps MP3 with a 1.5 s fade-in and 2 s fade-out, metadata removed, looped in browser",
+  "sha256": "cf41968330b77a0d554a6f8daa5c76b8e21d27fbc7ace17d6ad00d86a74a523a"
+}

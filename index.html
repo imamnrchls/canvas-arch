@@ -389,12 +389,16 @@
       <a class="credit" href="https://www.lembarkabar.web.id/" target="_blank" rel="noopener">
         <img src="assets/lembar-kabar-kredit.png" alt="Lembar Kabar" width="464" height="96">
       </a>
+      <p class="music-credit">
+        Musik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787" target="_blank" rel="noopener">“Gymnopédie No. 1”</a> — Erik Satie, dibawakan Kevin MacLeod (incompetech.com) ·
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </p>
     </footer>
   </main>
 
   <!-- Kontrol Mengambang Minimal -->
   <div class="float-controls" id="float-controls" hidden>
-    <button class="ctrl-btn" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar atau jeda musik latar" title="Musik Latar">
+    <button class="ctrl-btn" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar atau jeda musik latar: Gymnopédie No. 1 oleh Erik Satie, dibawakan Kevin MacLeod" title="Musik: Gymnopédie No. 1 — Erik Satie (Kevin MacLeod)">
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <a class="ctrl-btn" id="to-top" href="#beranda" aria-label="Kembali ke atas" title="Kembali ke atas" hidden>
@@ -402,7 +406,7 @@
     </a>
   </div>
 
-  <audio id="bg-music" loop preload="none"></audio>
+  <audio id="bg-music" src="assets/gymnopedie-no-1.mp3" loop preload="none"></audio>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="scroll-thread" aria-hidden="true"><i></i></div>
 

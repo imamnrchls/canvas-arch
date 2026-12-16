@@ -17,3 +17,9 @@ Foto berikut adalah **ilustrasi contoh** (dipakai ulang dari aset katalog Lembar
 - `assets/potret-mempelai.webp` — foto berdua (lanskap 3:2), tampil di bingkai lengkung Hero dan medali oval penutup (close-up wajah)
 - `assets/mempelai-wanita.webp` & `assets/mempelai-pria.webp` — potret masing-masing (4:5, mis. 560 × 700) di bagian Mempelai
 - `assets/amplop-kado.webp` — ilustrasi amplop bersegel (PNG/WebP transparan) di bagian Tanda Kasih
+
+## Musik Latar
+- `assets/gymnopedie-no-1.mp3` — **“Gymnopédie No. 1”** karya Erik Satie (1888, domain publik), piano oleh **Kevin MacLeod (incompetech.com)**, lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Rekaman manusia, bukan AI. Sumber: [incompetech](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787).
+- Dikonversi dari 320 kbps ke 128 kbps (± 3 MB) dengan fade-in 1,5 detik dan fade-out 2 detik; detail & checksum ada di `assets/music-source.json`.
+- Musik mulai saat tamu menekan **Buka Undangan** (aturan peramban), volumenya naik perlahan, berhenti otomatis saat tab ditinggalkan, dan bisa dijeda lewat tombol musik.
+- Lisensi CC BY mewajibkan kredit — kredit sudah tercantum di bagian penutup undangan. Jika mengganti lagu, ganti juga kreditnya di `index.html`.

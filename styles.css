@@ -862,6 +862,15 @@ body:not(.cover-active) .folio { opacity: 1; transition: opacity .95s var(--ease
 .credit { display: inline-block; margin-top: 28px; opacity: .85; transition: opacity .25s; }
 .credit:hover { opacity: 1; }
 .credit img { width: 112px; }
+.music-credit {
+  max-width: 34ch;
+  margin: 18px auto 0;
+  font: 500 .64rem/1.7 var(--sans);
+  letter-spacing: .04em;
+  color: rgba(250, 246, 238, .62);
+}
+.music-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(250, 246, 238, .35); }
+.music-credit a:hover { color: var(--gold-light); }
 
 /* ---------- Kontrol Mengambang, Toast & Lightbox ---------- */
 .float-controls {

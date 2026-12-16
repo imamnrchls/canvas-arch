@@ -76,132 +76,47 @@ document.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
   });
 });
 
-/* 3. Musik Latar (Warm Piano & Harp Ambient + MP3 opsional) */
-class SoftAmbient {
-  constructor() {
-    this.ctx = null;
-    this.timer = null;
-    this.stopTimer = null;
-    this.step = 0;
-    this.chords = [
-      [146.83, 220.00, 293.66, 369.99, 440.00, 587.33],
-      [123.47, 185.00, 246.94, 293.66, 369.99, 440.00],
-      [98.00,  196.00, 246.94, 293.66, 369.99, 493.88],
-      [110.00, 220.00, 277.18, 329.63, 440.00, 554.37],
-    ];
-    this.beat = 0.7;
-  }
-  setup() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return false;
-    const ctx = new AudioCtx();
-    this.ctx = ctx;
-    this.master = ctx.createGain();
-    this.master.gain.value = 0;
-    this.master.connect(ctx.destination);
-    const reverb = ctx.createConvolver();
-    const len = ctx.sampleRate * 3;
-    const imp = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let ch = 0; ch < 2; ch += 1) {
-      const data = imp.getChannelData(ch);
-      for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
-    }
-    reverb.buffer = imp;
-    const wet = ctx.createGain();
-    wet.gain.value = 0.45;
-    reverb.connect(wet).connect(this.master);
-    this.bus = ctx.createGain();
-    this.bus.connect(this.master);
-    this.bus.connect(reverb);
-    return true;
-  }
-  pluck(freq, time, gain, decay, type = "triangle") {
-    const ctx = this.ctx;
-    const osc = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const env = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, time);
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(freq * 3.6, time);
-    filter.frequency.exponentialRampToValueAtTime(Math.max(260, freq * 1.2), time + decay);
-    env.gain.setValueAtTime(0.0001, time);
-    env.gain.linearRampToValueAtTime(gain, time + 0.03);
-    env.gain.exponentialRampToValueAtTime(0.0001, time + decay);
-    osc.connect(filter).connect(env).connect(this.bus);
-    osc.start(time);
-    osc.stop(time + decay + 0.06);
-  }
-  scheduleStep(time) {
-    const chord = this.chords[Math.floor(this.step / 8) % this.chords.length];
-    const pos = this.step % 8;
-    const arp = [0, 1, 2, 3, 4, 3, 5, 2];
-    if (pos === 0) this.pluck(chord[0], time, 0.13, 4.2, "sine");
-    if (chord[arp[pos]]) this.pluck(chord[arp[pos]], time, 0.075, 2.8, "triangle");
-    this.step += 1;
-  }
-  scheduler() {
-    while (this.nextTime < this.ctx.currentTime + 0.35) {
-      this.scheduleStep(this.nextTime);
-      this.nextTime += this.beat;
-    }
-  }
-  async play() {
-    if (!this.ctx && !this.setup()) return false;
-    window.clearTimeout(this.stopTimer);
-    await this.ctx.resume();
-    const now = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now);
-    this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(0.42, now + 1.8);
-    if (!this.timer) {
-      this.nextTime = now + 0.1;
-      this.timer = window.setInterval(() => this.scheduler(), 95);
-    }
-    return true;
-  }
-  pause() {
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    this.master.gain.cancelScheduledValues(now);
-    this.master.gain.setValueAtTime(this.master.gain.value, now);
-    this.master.gain.linearRampToValueAtTime(0, now + 0.65);
-    window.clearTimeout(this.stopTimer);
-    this.stopTimer = window.setTimeout(() => {
-      window.clearInterval(this.timer);
-      this.timer = null;
-      this.ctx.suspend();
-    }, 700);
-  }
-}
-
+/* 3. Musik Latar — "Gymnopédie No. 1" (Erik Satie), piano oleh Kevin MacLeod, CC BY 4.0 */
 const audioEl = document.querySelector("#bg-music");
 const musicToggle = document.querySelector("#music-toggle");
-const synth = new SoftAmbient();
+const MUSIC_VOLUME = 0.6;
 let musicPlaying = false;
 let pausedByTab = false;
+let fadeRaf = 0;
+
+// Volume naik/turun perlahan agar musik masuk dan berhenti dengan lembut
+function fadeVolume(to, ms, done) {
+  cancelAnimationFrame(fadeRaf);
+  const from = audioEl.volume;
+  const t0 = performance.now();
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms);
+    audioEl.volume = from + (to - from) * k;
+    if (k < 1) fadeRaf = requestAnimationFrame(step);
+    else done?.();
+  };
+  fadeRaf = requestAnimationFrame(step);
+}
 
 async function startMusic() {
   if (musicPlaying) return;
-  let ok = false;
-  if (audioEl?.getAttribute("src")) {
-    try { audioEl.volume = 0.55; await audioEl.play(); ok = true; } catch {}
-  } else {
-    ok = await synth.play();
+  try {
+    audioEl.volume = 0;
+    await audioEl.play();
+  } catch {
+    return;
   }
-  if (ok) {
-    musicPlaying = true;
-    musicToggle.classList.add("is-playing");
-    musicToggle.setAttribute("aria-pressed", "true");
-  }
+  musicPlaying = true;
+  musicToggle.classList.add("is-playing");
+  musicToggle.setAttribute("aria-pressed", "true");
+  fadeVolume(MUSIC_VOLUME, 1800);
 }
 function stopMusic() {
   if (!musicPlaying) return;
-  if (audioEl?.getAttribute("src")) audioEl.pause();
-  else synth.pause();
   musicPlaying = false;
   musicToggle.classList.remove("is-playing");
   musicToggle.setAttribute("aria-pressed", "false");
+  fadeVolume(0, 600, () => { if (!musicPlaying) audioEl.pause(); });
 }
 musicToggle.addEventListener("click", () => {
   if (musicPlaying) { stopMusic(); showToast("Musik dijeda"); }
