@@ -28,6 +28,8 @@ window.lkSampleNames = (first, second) => {
   document.querySelectorAll('[data-couple-initial="b"]').forEach((el) => { el.textContent = bInit; });
   document.querySelector("#couple-hashtag").textContent = `#${aShort}${bShort}`.replace(/[^#\p{L}\p{M}\p{N}]/gu, "");
   document.title = `${aShort} & ${bShort} — 19 Juni 2027`;
+  document.querySelector(".hero-portrait img")?.setAttribute("alt", `${aShort} dan ${bShort} berpelukan di bawah lengkung batu taman`);
+  document.querySelector("#message")?.setAttribute("placeholder", `Tuliskan doa restu untuk ${aShort} & ${bShort}...`);
 };
 if (params.has("a") || params.has("b")) window.lkSampleNames(params.get("a"), params.get("b"));
 
