@@ -450,7 +450,7 @@ const motionOk = !reduceMotion.matches && "IntersectionObserver" in window;
 const animGroups = [
   ["unveil", ".folio .orn-crown, .part-sep, .painting-interlude .orn-crown-light, .closing-canvas .orn-crown-light"],
   ["rise", ".person, .sched, .venue-block, .dress-line, .g-item, .gift-row, .rsvp-form > .field, .field-pair > *"],
-  ["pop", ".pair-amp, .dots li"],
+  ["pop", ".pair-amp, .dots li, .gift-art, .closing-portrait"],
   ["blur", ".painting-interlude p, .closing-names"],
 ];
 const animEls = [];

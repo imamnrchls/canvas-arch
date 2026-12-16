@@ -11,3 +11,9 @@
 - `?to=Nama+Tamu` — menampilkan nama tamu di sampul & mengisi otomatis form RSVP
 - `?a=NamaWanita&b=NamaPria` — mengubah nama pasangan, monogram, dan hashtag untuk pratinjau katalog
 - `#acara` atau `#rsvp` — langsung menuju bagian tertentu tanpa sampul
+
+## Foto
+Foto berikut adalah **ilustrasi contoh** (dipakai ulang dari aset katalog Lembar Kabar) — ganti dengan foto asli mempelai dengan nama file yang sama:
+- `assets/potret-mempelai.webp` — foto berdua (lanskap 3:2), tampil di bingkai lengkung Hero dan medali oval penutup (close-up wajah)
+- `assets/mempelai-wanita.webp` & `assets/mempelai-pria.webp` — potret masing-masing (4:5, mis. 560 × 700) di bagian Mempelai
+- `assets/amplop-kado.webp` — ilustrasi amplop bersegel (PNG/WebP transparan) di bagian Tanda Kasih
